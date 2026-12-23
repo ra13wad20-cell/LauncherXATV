@@ -1,0 +1,286 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --tvxa-bg: #0a0e1a;
+  --tvxa-surface: #12192b;
+  --tvxa-surface-elevated: #182138;
+  --tvxa-border: rgba(255, 255, 255, 0.12);
+  --tvxa-text: #ffffff;
+  --tvxa-muted: #9eb0cf;
+  --tvxa-accent: #ffb02e;
+  --tvxa-accent-soft: rgba(255, 176, 46, 0.16);
+  --tvxa-accent-ink: #0a0e1a;
+  --tvxa-glow: rgba(255, 176, 46, 0.18);
+  --font-display: 'Cairo', system-ui, sans-serif;
+  --font-body: 'Cairo', system-ui, sans-serif;
+}
+
+[data-accent='champagne'] {
+  --tvxa-accent: #ffb02e;
+  --tvxa-accent-soft: rgba(255, 176, 46, 0.16);
+  --tvxa-accent-ink: #0a0e1a;
+  --tvxa-glow: rgba(255, 176, 46, 0.18);
+}
+
+[data-accent='slate'] {
+  --tvxa-accent: #7cb6ff;
+  --tvxa-accent-soft: rgba(124, 182, 255, 0.16);
+  --tvxa-accent-ink: #0a0e1a;
+  --tvxa-glow: rgba(124, 182, 255, 0.18);
+}
+
+[data-accent='emerald'] {
+  --tvxa-accent: #38d39f;
+  --tvxa-accent-soft: rgba(56, 211, 159, 0.16);
+  --tvxa-accent-ink: #0a0e1a;
+  --tvxa-glow: rgba(56, 211, 159, 0.18);
+}
+
+[data-accent='bronze'] {
+  --tvxa-accent: #ff8a4c;
+  --tvxa-accent-soft: rgba(255, 138, 76, 0.16);
+  --tvxa-accent-ink: #0a0e1a;
+  --tvxa-glow: rgba(255, 138, 76, 0.18);
+}
+
+html,
+body {
+  background-color: #0a0e1a;
+  color: #ffffff;
+  font-family: 'Cairo', system-ui, sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+h1,
+h2,
+h3,
+button,
+input,
+.font-display {
+  font-family: 'Cairo', system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes tvxaFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-tvxa-fade {
+  animation: tvxaFadeUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Signature Android TV white focus ring + slight scale */
+.xatv-focusable {
+  transition:
+    transform 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease;
+  will-change: transform;
+}
+
+.xatv-focused {
+  transform: scale(1.07);
+  box-shadow:
+    0 0 0 3px #ffffff,
+    0 18px 40px rgba(0, 0, 0, 0.55);
+  z-index: 20;
+}
+
+.xatv-focusable:active {
+  transform: scale(0.91);
+  transition-duration: 90ms;
+}
+
+@keyframes xatvTileLaunch {
+  0% {
+    transform: scale(1.07);
+    box-shadow:
+      0 0 0 3px #ffffff,
+      0 18px 40px rgba(0, 0, 0, 0.55);
+  }
+  28% {
+    transform: scale(0.89);
+    box-shadow:
+      0 0 0 3px #ffffff,
+      0 0 28px rgba(255, 255, 255, 0.45);
+  }
+  70% {
+    transform: scale(1.2);
+    box-shadow:
+      0 0 0 4px #ffffff,
+      0 0 64px rgba(255, 255, 255, 0.55),
+      0 26px 60px rgba(0, 0, 0, 0.65);
+  }
+  100% {
+    transform: scale(1.07);
+    box-shadow:
+      0 0 0 3px #ffffff,
+      0 18px 40px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.xatv-tile-launching {
+  animation: xatvTileLaunch 290ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  z-index: 30;
+}
+
+@keyframes xatvLaunchFlash {
+  0% { opacity: 0; }
+  45% { opacity: 0.22; }
+  100% { opacity: 0; }
+}
+
+.animate-xatv-launch-flash {
+  animation: xatvLaunchFlash 280ms ease-out forwards;
+}
+
+.xatv-glass-glider {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 45%,
+    rgba(10, 16, 34, 0.25) 100%
+  );
+  border: 3px solid #ffffff;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(255, 255, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1.08, 0.36, 1),
+    width 180ms ease,
+    height 180ms ease,
+    opacity 120ms ease;
+  will-change: transform;
+}
+
+.xatv-glass-glider::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0) 38%
+  );
+  pointer-events: none;
+}
+
+.tv-focus-ring {
+  outline: none;
+}
+.tv-focus-ring:focus-visible {
+  box-shadow: 0 0 0 3px #ffffff, 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Live ambient mountains & nature animations */
+@keyframes natureSkyBreathe {
+  0%, 100% { filter: brightness(1) saturate(1); }
+  50% { filter: brightness(1.12) saturate(1.12); }
+}
+
+@keyframes natureAuroraDrift {
+  0%, 100% { transform: translate3d(-4%, 0, 0) scaleY(1); opacity: 0.36; }
+  50% { transform: translate3d(5%, -6%, 0) scaleY(1.15); opacity: 0.56; }
+}
+
+@keyframes natureStarTwinkle {
+  0%, 100% { opacity: 0.22; }
+  50% { opacity: 0.92; }
+}
+
+@keyframes natureSunFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(18px, -16px, 0); }
+}
+
+@keyframes natureCloudSlow {
+  0%, 100% { transform: translate3d(-45px, 0, 0); }
+  50% { transform: translate3d(60px, 0, 0); }
+}
+
+@keyframes natureCloudFast {
+  0%, 100% { transform: translate3d(55px, 0, 0); }
+  50% { transform: translate3d(-65px, 0, 0); }
+}
+
+@keyframes natureMtnFar {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-16px, 0, 0); }
+}
+
+@keyframes natureMtnMid {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(22px, 0, 0); }
+}
+
+@keyframes natureMtnFront {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-28px, 0, 0); }
+}
+
+@keyframes natureMistPulse {
+  0%, 100% { opacity: 0.55; transform: translateY(0); }
+  50% { opacity: 0.95; transform: translateY(-10px); }
+}
+
+@keyframes natureFirefly {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  20% { opacity: 0.85; }
+  75% { opacity: 0.55; }
+  100% { transform: translate3d(28px, -140px, 0); opacity: 0; }
+}
+
+.nature-sky-breathe { animation: natureSkyBreathe 14s ease-in-out infinite; }
+.nature-aurora-drift { animation: natureAuroraDrift 18s ease-in-out infinite; will-change: transform, opacity; }
+.nature-star { animation: natureStarTwinkle 4s ease-in-out infinite; }
+.nature-sun-float { animation: natureSunFloat 16s ease-in-out infinite; will-change: transform; }
+.nature-cloud-slow { animation: natureCloudSlow 26s ease-in-out infinite; will-change: transform; }
+.nature-cloud-fast { animation: natureCloudFast 20s ease-in-out infinite; will-change: transform; }
+.nature-mtn-far { animation: natureMtnFar 24s ease-in-out infinite; will-change: transform; }
+.nature-mtn-mid { animation: natureMtnMid 22s ease-in-out infinite; will-change: transform; }
+.nature-mtn-front { animation: natureMtnFront 20s ease-in-out infinite; will-change: transform; }
+.nature-mist { animation: natureMistPulse 10s ease-in-out infinite; }
+.nature-firefly { animation: natureFirefly 12s ease-in-out infinite; will-change: transform, opacity; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tvxa-fade,
+  .xatv-focusable,
+  .nature-sky-breathe,
+  .nature-aurora-drift,
+  .nature-star,
+  .nature-sun-float,
+  .nature-cloud-slow,
+  .nature-cloud-fast,
+  .nature-mtn-far,
+  .nature-mtn-mid,
+  .nature-mtn-front,
+  .nature-mist,
+  .nature-firefly {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

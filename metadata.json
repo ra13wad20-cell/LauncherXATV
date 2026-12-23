@@ -1,0 +1,6 @@
+{
+  "name": "TVXA Launcher",
+  "description": "A luxury, ad-free Smart TV launcher inspired by Google TV with dynamic cinema backdrops, interactive remote navigation, and ambient screensaver mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
